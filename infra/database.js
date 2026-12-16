@@ -8,7 +8,6 @@ const pool = new Pool({
   password: process.env.POSTGRES_PASSWORD,
   ssl: getSSLValues(),
 });
-console.log(process.env.NODE_ENV);
 
 const query = async (queryObjetct) => {
   try {
