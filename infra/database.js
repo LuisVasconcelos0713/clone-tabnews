@@ -6,19 +6,11 @@ const pool = new Pool({
   user: process.env.POSTGRES_USER,
   database: process.env.POSTGRES_DB,
   password: process.env.POSTGRES_PASSWORD,
-  ssl: process.env.NODE_ENV === "development" ? false : true,
+  ssl: getSSLValues(),
 });
 console.log(process.env.NODE_ENV);
 
 const query = async (queryObjetct) => {
-  console.log("Credenciais do database", {
-    host: process.env.POSTGRES_HOST,
-    port: process.env.POSTGRES_PORT,
-    user: process.env.POSTGRES_USER,
-    database: process.env.POSTGRES_DB,
-    password: process.env.POSTGRES_PASSWORD,
-    ssl: process.env.NODE_ENV,
-  });
   try {
     const result = await pool.query(queryObjetct);
     return result;
@@ -31,3 +23,7 @@ const query = async (queryObjetct) => {
 export default {
   query: query,
 };
+
+function getSSLValues() {
+  return process.env.NODE_ENV === "development" ? true : false;
+}
